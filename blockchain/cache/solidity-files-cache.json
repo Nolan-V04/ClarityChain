@@ -1,0 +1,79 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\Admin\\Documents\\HCMUS\\DAAN\\Doannhom\\ClarityChain\\blockchain\\contracts\\CharityFund.sol": {
+      "lastModificationDate": 1777368496349,
+      "contentHash": "8bb0ebcdb6946be2e5e723704e729f51",
+      "sourceName": "contracts/CharityFund.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "CharityFund"
+      ]
+    },
+    "C:\\Users\\Admin\\Documents\\HCMUS\\DAAN\\Doannhom\\ClarityChain\\blockchain\\contracts\\CharityFundFactory.sol": {
+      "lastModificationDate": 1777368496349,
+      "contentHash": "f89dba1f404e8e567bc1ae2c820c80f0",
+      "sourceName": "contracts/CharityFundFactory.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./CharityFund.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "CharityFundFactory"
+      ]
+    }
+  }
+}
