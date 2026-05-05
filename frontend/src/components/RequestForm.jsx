@@ -27,6 +27,12 @@ export const RequestForm = ({ fund, onSuccess, onCancel }) => {
         return;
       }
 
+      if (formData.title.length < 5) {
+        setError('Title must be at least 5 characters');
+        setLoading(false);
+        return;
+      }
+
       if (parseFloat(formData.requested_amount) <= 0) {
         setError('Amount must be greater than 0');
         setLoading(false);
@@ -56,14 +62,14 @@ export const RequestForm = ({ fund, onSuccess, onCancel }) => {
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">Title</label>
+            <label className="block text-gray-700 font-semibold mb-2">Title (min 5 characters)</label>
             <input
               type="text"
               name="title"
               value={formData.title}
               onChange={handleChange}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Request title"
+              placeholder="Request title (at least 5 characters)"
               disabled={loading}
             />
           </div>

@@ -29,7 +29,7 @@ class BlockchainService {
     try {
       // Check if MetaMask is installed
       if (!window.ethereum) {
-        console.warn('MetaMask not installed. Blockchain recording disabled.');
+        console.info('MetaMask not installed. Blockchain recording disabled.');
         return false;
       }
 
@@ -39,7 +39,11 @@ class BlockchainService {
       // Connect to contract
       const contractAddress = import.meta.env.VITE_CHARITY_FUND_ADDRESS || '0x';
       if (contractAddress === '0x') {
-        console.warn('Contract address not configured. Blockchain recording disabled.');
+        return false;
+      }
+
+      if (!ethers.isAddress(contractAddress)) {
+        console.info('Invalid contract address configured. Blockchain recording disabled.');
         return false;
       }
 
@@ -56,12 +60,17 @@ class BlockchainService {
    */
   async recordVote(requestId, vote) {
     try {
-      if (!this.signer) {
+      if (!this.signer || !this.contract) {
         const initialized = await this.initialize();
         if (!initialized) {
           console.warn('Blockchain not available for vote recording');
           return { success: true, blockchain: false, message: 'Vote recorded (blockchain not available)' };
         }
+      }
+
+      if (!this.contract) {
+        console.warn('Blockchain contract not available for vote recording');
+        return { success: true, blockchain: false, message: 'Vote recorded (blockchain not available)' };
       }
 
       const userAddress = await this.signer.getAddress();
@@ -86,12 +95,24 @@ class BlockchainService {
       };
     } catch (error) {
       // If blockchain fails, still allow vote to be recorded off-chain
-      console.error('Error recording vote on blockchain:', error);
+      const errorMessage = String(error?.message || '');
+      const isUserRejected =
+        error?.code === 4001 ||
+        error?.code === 'ACTION_REJECTED' ||
+        error?.info?.error?.code === 4001 ||
+        /user denied transaction signature|user rejected action|rejected/i.test(errorMessage);
+      if (isUserRejected) {
+        console.info('User rejected blockchain signature for vote recording. Continuing off-chain only.');
+      } else {
+        console.error('Error recording vote on blockchain:', error);
+      }
       return {
         success: true,
         blockchain: false,
-        message: 'Vote recorded (blockchain recording failed, but vote saved)',
-        error: error.message,
+        message: isUserRejected
+          ? 'Vote recorded off-chain. Blockchain signature was rejected.'
+          : 'Vote recorded (blockchain recording failed, but vote saved)',
+        error: isUserRejected ? undefined : errorMessage,
       };
     }
   }

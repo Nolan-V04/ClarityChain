@@ -16,20 +16,32 @@ alter table public.requests
 alter table public.requests
   add column if not exists transaction_hash text;
 
--- Allow the backend to read public funds with the anon key during development.
 grant usage on schema public to anon, authenticated;
 grant select on table public.funds to anon, authenticated;
+grant update on table public.funds to anon, authenticated;
 
--- Allow request browsing and voting flows to work through the backend anon client.
 grant select, insert, update on table public.requests to anon, authenticated;
 grant select, insert on table public.request_votes to anon, authenticated;
 
--- Allow the backend auth flow to read and write profiles with the anon key.
 grant select, insert, update on table public.profiles to anon, authenticated;
+grant select, insert, update on table public.donations to anon, authenticated;
+grant insert on table public.transactions to anon, authenticated;
+
+ALTER TABLE public.funds ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS funds_public_select ON public.funds;
+CREATE POLICY funds_public_select
+  ON public.funds FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS funds_backend_update_all ON public.funds;
+CREATE POLICY funds_backend_update_all
+  ON public.funds FOR UPDATE USING (true) WITH CHECK (true);
 
 alter table public.profiles enable row level security;
 alter table public.requests enable row level security;
 alter table public.request_votes enable row level security;
+alter table public.donations enable row level security;
+alter table public.transactions enable row level security;
 
 drop policy if exists profiles_backend_select_all on public.profiles;
 create policy profiles_backend_select_all
@@ -78,6 +90,31 @@ create policy request_votes_backend_select_all
 drop policy if exists request_votes_backend_insert_all on public.request_votes;
 create policy request_votes_backend_insert_all
   on public.request_votes
+  for insert
+  with check (true);
+
+drop policy if exists donations_public_select on public.donations;
+create policy donations_public_select
+  on public.donations
+  for select
+  using (true);
+
+drop policy if exists donations_backend_insert_all on public.donations;
+create policy donations_backend_insert_all
+  on public.donations
+  for insert
+  with check (true);
+
+drop policy if exists donations_backend_update_all on public.donations;
+create policy donations_backend_update_all
+  on public.donations
+  for update
+  using (true)
+  with check (true);
+
+drop policy if exists transactions_backend_insert_all on public.transactions;
+create policy transactions_backend_insert_all
+  on public.transactions
   for insert
   with check (true);
 

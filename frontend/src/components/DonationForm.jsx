@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { donationService } from '../services/fundService';
 
 export const DonationForm = ({ fund, onSuccess, onCancel }) => {
+  const navigate = useNavigate();
   const [amount, setAmount] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -57,7 +59,7 @@ export const DonationForm = ({ fund, onSuccess, onCancel }) => {
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={onCancel}
+              onClick={onCancel || (() => navigate('/login'))}
               disabled={loading}
               className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
             >

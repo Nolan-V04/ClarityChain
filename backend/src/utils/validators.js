@@ -12,6 +12,8 @@ const loginSchema = z.object({
   password: z.string().min(6),
 });
 
+const idSchema = z.string().trim().min(1);
+
 // Fund schemas
 const fundCreateSchema = z.object({
   name: z.string().min(3).max(255),
@@ -21,12 +23,12 @@ const fundCreateSchema = z.object({
 });
 
 const donationCreateSchema = z.object({
-  fund_id: z.string().uuid(),
+  fund_id: idSchema,
   amount: z.number().positive(),
 });
 
 const requestCreateSchema = z.object({
-  fund_id: z.string().uuid(),
+  fund_id: idSchema,
   title: z.string().min(5).max(255),
   description: z.string().max(2000),
   requested_amount: z.number().positive(),
@@ -34,7 +36,7 @@ const requestCreateSchema = z.object({
 });
 
 const voteSchema = z.object({
-  request_id: z.string().uuid(),
+  request_id: idSchema,
   vote: z.boolean(),
   reason: z.string().max(500).optional(),
 });

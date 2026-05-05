@@ -83,14 +83,24 @@ class FundService {
 
   async getFundSummary(fundId) {
     try {
-      const { data, error } = await supabase
-        .from('fund_summary')
-        .select('*')
-        .eq('fund_id', fundId)
+      const { data: fund, error: fundError } = await supabase
+        .from('funds')
+        .select('id, name, goal_amount, current_balance')
+        .eq('id', fundId)
         .single();
 
-      if (error) throw error;
-      return { success: true, data };
+      if (fundError) throw fundError;
+
+      return {
+        success: true,
+        data: {
+          fund_id: fund.id,
+          name: fund.name,
+          goal_amount: fund.goal_amount,
+          current_balance: fund.current_balance,
+          total_donated: fund.current_balance,
+        },
+      };
     } catch (error) {
       logger.error('Error fetching fund summary', { fundId, error: error.message });
       throw error;
