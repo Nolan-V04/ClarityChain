@@ -219,13 +219,6 @@ docker-compose up -d
 - Deploy blockchain to Sepolia testnet
 - Configure Supabase for production
 
-## 📞 Support
-
-For issues or questions, please create an issue in the repository.
-
-## 📄 License
-
-MIT License - See LICENSE file
 
 ---
 
